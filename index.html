@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BWSolution - PM/Scrum Master Case Study</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+
+    <div class="max-w-4xl mx-auto my-10 p-8 bg-white shadow-xl rounded-lg fade-in">
+        <div class="border-b-4 border-blue-600 pb-4 mb-6">
+            <h1 class="text-3xl font-bold text-gray-800 italic">BWSolution <span class="text-blue-600">Challenge</span></h1>
+            <p class="text-gray-600 mt-2 font-semibold">Position: Software Project Manager / Scrum Master (m/w/d)</p>
+        </div>
+
+        <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-8">
+            <h2 class="text-xl font-bold text-blue-800 mb-2">📍 Das Szenario: „Das CarLiner-Release-Dilemma“</h2>
+            <p class="text-gray-700">
+                Du bist mitten im Sprint für das Kernprodukt <strong>CarLiner</strong>. In 3 Wochen ist Release-Tag für einen Großkunden. 
+                <br><br>
+                <strong>Zwei Probleme treten gleichzeitig auf:</strong>
+                <ul class="list-disc ml-6 mt-2 text-sm text-gray-600 italic">
+                    <li>Die API-Anbindung ist instabil (Tech-Lead meldet Verzug).</li>
+                    <li>Der Product Owner will ein neues Marketing-Feature "reinquetschen".</li>
+                </ul>
+            </p>
+        </div>
+
+        <div id="quiz-container">
+            <div class="mb-8 p-6 border rounded-lg hover:shadow-md transition">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 italic">1. Krisen-Kommunikation im Daily</h3>
+                <p class="mb-4 text-gray-600 text-sm">Der Tech-Lead droht mit Verzug wegen der API. Was ist deine unmittelbare Reaktion als Scrum Master?</p>
+                <textarea id="ans1" class="w-full p-3 border rounded focus:ring-2 focus:ring-blue-400 outline-none" rows="3" placeholder="Deine Antwort..."></textarea>
+                <button onclick="toggleHint('hint1')" class="mt-2 text-xs text-blue-600 hover:underline">Expertentipp anzeigen</button>
+                <div id="hint1" class="hidden mt-2 p-3 bg-green-50 text-sm text-green-800 rounded">
+                    <strong>Fokus:</strong> Im Daily wird nicht gelöst, sondern identifiziert. Biete ein "Parking Lot" Meeting direkt nach dem Daily an, um Impediments mit den Experten zu klären, ohne den Rest des Teams aufzuhalten.
+                </div>
+            </div>
+
+            <div class="mb-8 p-6 border rounded-lg hover:shadow-md transition">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 italic">2. Priorisierung vs. Scope Creep</h3>
+                <p class="mb-4 text-gray-600 text-sm">Der PO will das Marketing-Feature sofort. Wie moderierst du?</p>
+                <select id="ans2" class="w-full p-3 border rounded bg-white">
+                    <option value="">-- Wähle deine Strategie --</option>
+                    <option value="a">Ich sage "Nein", da der Sprint ein geschlossenes Zeitfenster ist.</option>
+                    <option value="b">Ich frage den PO nach dem Business Value und was im Gegenzug aus dem Sprint fliegt.</option>
+                    <option value="c">Ich lasse die Entwickler Überstunden machen, um beides zu schaffen.</option>
+                </select>
+                <div id="feedback2" class="mt-4 hidden p-3 rounded text-sm font-semibold"></div>
+            </div>
+
+            <div class="mb-8 p-6 border rounded-lg hover:shadow-md transition text-center">
+                <h3 class="font-bold text-lg mb-4 text-gray-800 italic">Ready for Review?</h3>
+                <p class="text-sm text-gray-500 mb-4 text-left">BWSolution sucht jemanden, der Jira und Confluence meisterhaft nutzt. Welche Metrik zeigt die Wahrscheinlichkeit an, dass ihr das Release in 3 Wochen schafft?</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="checkMetric('Burndown')" class="px-4 py-2 border rounded hover:bg-gray-100">Burndown Chart</button>
+                    <button onclick="checkMetric('Velocity')" class="px-4 py-2 border rounded hover:bg-gray-100">Velocity</button>
+                    <button onclick="checkMetric('Cumulative')" class="px-4 py-2 border rounded hover:bg-gray-100">Cumulative Flow</button>
+                </div>
+                <div id="metric-feedback" class="mt-4 italic font-bold text-blue-600"></div>
+            </div>
+        </div>
+
+        <div class="mt-10 pt-6 border-t text-center text-gray-500 text-sm italic">
+            Viel Erfolg bei BWSolution! Erstellt für dein Bewerbungstraining.
+        </div>
+    </div>
+
+    <script>
+        function toggleHint(id) {
+            const hint = document.getElementById(id);
+            hint.classList.toggle('hidden');
+        }
+
+        document.getElementById('ans2').addEventListener('change', function() {
+            const val = this.value;
+            const fb = document.getElementById('feedback2');
+            fb.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-green-100', 'text-green-800');
+            
+            if(val === 'b') {
+                fb.innerText = "Korrekt! Agilität bedeutet Flexibilität bei konstantem Workload. Wenn etwas Neues reinkommt, muss etwas anderes gehen.";
+                fb.classList.add('bg-green-100', 'text-green-800');
+            } else if(val === 'a') {
+                fb.innerText = "Teilweise richtig (Scrum-Theorie), aber wenig lösungsorientiert für die Business-Ziele von BWSolution.";
+                fb.classList.add('bg-yellow-100', 'text-yellow-800');
+            } else {
+                fb.innerText = "Falsch! Das führt zu Burnout und mindert die Qualität der Software.";
+                fb.classList.add('bg-red-100', 'text-red-800');
+            }
+        });
+
+        function checkMetric(name) {
+            const fb = document.getElementById('metric-feedback');
+            if(name === 'Burndown') {
+                fb.innerText = "Richtig! Das Burndown Chart zeigt die verbleibende Arbeit im Verhältnis zur Zeit – ideal für den Endspurt zum Release.";
+            } else {
+                fb.innerText = name + " ist zwar wichtig, zeigt aber eher die Team-Konstanz über Zeit, nicht den direkten Fortschritt zum 3-Wochen-Ziel.";
+            }
+        }
+    </script>
+</body>
+</html>
